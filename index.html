@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title></title>
+</head>
+
+<body>
+  
+</body>
+
+</html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Sketchify</title>
+
+<!-- Favicon (embedded SVG) -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23ff4db2'/%3E%3Ctext x='50' y='60' font-family='Poppins,Arial' font-size='52' text-anchor='middle' fill='%23071226'%3ES%3C/text%3E%3C/svg%3E">
+
+<style>
+  :root{
+    --bg:#050612;
+    --neon-cyan:#4df7ff;
+    --neon-pink:#ff4db2;
+    --card-bg: rgba(255,255,255,0.03);
+    --glass: rgba(255,255,255,0.02);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;font-family:Inter, Poppins, system-ui, Arial, sans-serif;
+    background:
+      radial-gradient(600px 300px at 10% 10%, rgba(77,243,255,0.03), transparent),
+      radial-gradient(500px 200px at 90% 80%, rgba(255,77,178,0.03), transparent),
+      var(--bg);
+    color:#e6f7ff;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+  }
+
+  /* SPLASH */
+  #splash {
+    position:fixed;inset:0;display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(180deg,#000,#05101a);z-index:9999;
+  }
+  #splash .logo {
+    width:120px;height:120px;border-radius:18px;
+    background:linear-gradient(135deg,var(--neon-pink),var(--neon-cyan));
+    display:flex;align-items:center;justify-content:center;
+    font-weight:800;color:#071226;font-size:48px;box-shadow:0 18px 60px rgba(77,243,255,0.06);
+    animation:pop 2000ms ease-in-out;
+  }
+  @keyframes pop {
+    0%{transform:scale(0.82);opacity:0}
+    40%{transform:scale(1.08);opacity:1}
+    100%{transform:scale(1);opacity:1}
+  }
+
+  /* Top bar */
+  .topbar{height:66px;display:flex;align-items:center;justify-content:space-between;padding:8px 14px;position:fixed;left:0;right:0;top:0;z-index:20;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));backdrop-filter:blur(6px)}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand .logo-small{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--neon-pink),var(--neon-cyan));display:flex;align-items:center;justify-content:center;color:#071226;font-weight:800;font-size:18px;box-shadow:0 8px 30px rgba(77,243,255,0.04)}
+  .brand h1{margin:0;font-size:16px;color:white}
+  .header-right{display:flex;align-items:center;gap:10px}
+
+  .hamb{width:52px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;cursor:pointer;border:1px solid rgba(255,255,255,0.03);background:var(--glass)}
+  .hamb .lines{width:22px;height:14px;position:relative}
+  .hamb .lines div{position:absolute;height:2px;background:linear-gradient(90deg,var(--neon-pink),var(--neon-cyan));left:0;right:0;border-radius:2px;box-shadow:0 0 10px rgba(77,243,255,0.08)}
+  .hamb .lines div:nth-child(1){top:0}
+  .hamb .lines div:nth-child(2){top:6px}
+  .hamb .lines div:nth-child(3){bottom:0}
+
+  .user-badge{font-weight:700;color:var(--neon-cyan);font-size:14px}
+
+  /* Main container */
+  .container{max-width:980px;margin:92px auto 48px;padding:12px;}
+  .grid{display:grid;grid-template-columns:1fr 420px;gap:18px}
+  @media(max-width:920px){ .grid{grid-template-columns:1fr} .right{order:2} .left{order:1} }
+
+  /* Left column */
+  .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.02);border-radius:12px;padding:14px;box-shadow:0 20px 50px rgba(2,6,23,0.6)}
+  .center-title{text-align:center}
+  .about{color:#bce9f7;margin-top:8px;font-size:14px;line-height:1.45}
+
+  /* Right column / panels */
+  .right{display:flex;flex-direction:column;gap:12px}
+  .panel{padding:12px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));border:1px solid rgba(255,255,255,0.02)}
+  .demo{height:170px;border-radius:10px;overflow:hidden;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,0.02);background:linear-gradient(180deg,#071026,#0a1320)}
+  .demo img{max-width:100%;max-height:100%;filter: drop-shadow(0 10px 30px rgba(77,243,255,0.03))}
+  input[type=file]{width:100%;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:#eaffff}
+  .controls{display:flex;gap:8px;margin-top:10px}
+  .btn{flex:1;padding:10px;border-radius:10px;border:none;color:#071226;font-weight:800;background:linear-gradient(90deg,var(--neon-pink),var(--neon-cyan));cursor:pointer}
+  .btn.secondary{background:linear-gradient(90deg,var(--neon-cyan),var(--neon-pink));color:#071226}
+  .result{margin-top:10px;border-radius:12px;display:none;overflow:hidden;border:1px solid rgba(255,255,255,0.02)}
+  .result img{display:block;width:100%}
+
+  /* Drawer (right) */
+  .drawer{position:fixed;right:0;top:0;height:100vh;width:0;background:linear-gradient(180deg, rgba(2,6,23,0.96), rgba(5,7,12,0.96));overflow:hidden;transition:width 260ms ease;border-left:2px solid rgba(77,243,255,0.06);z-index:60;padding-top:72px}
+  .drawer .item{padding:14px 18px;color:var(--neon-cyan);border-bottom:1px solid rgba(77,243,255,0.03);cursor:pointer}
+  .drawer .item:hover{background:rgba(77,243,255,0.02)}
+
+  /* modal popups */
+  .modal-back{position:fixed;inset:0;background:rgba(1,6,20,0.6);display:none;align-items:center;justify-content:center;z-index:80}
+  .modal{width:92%;max-width:360px;padding:14px;background:linear-gradient(180deg,#071026,#0a1320);border-radius:12px;border:1px solid rgba(77,243,255,0.04)}
+  .modal h3{margin:0;color:var(--neon-cyan)}
+  .field{margin-top:10px;display:flex;flex-direction:column;gap:6px}
+  input[type=text], input[type=password]{padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:#e6f7ff}
+
+  .small{font-size:13px;color:#9fcfe7;margin-top:8px}
+
+  footer{margin-top:18px;text-align:center;color:#8fbfd3;font-size:13px}
+</style>
+</head>
+<body>
+
+<!-- SPLASH -->
+<div id="splash" aria-hidden="false">
+  <div class="logo">S</div>
+</div>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="brand" style="margin-left:10px;display:flex;align-items:center;gap:10px">
+    <div class="logo-small">S</div>
+    <div style="display:flex;flex-direction:column">
+      <div style="font-weight:700">Sketchify</div>
+      <div style="font-size:11px;color:#bfeaff">Neon Sketch • Local • Private</div>
+    </div>
+  </div>
+
+  <div class="header-right" style="margin-left:auto">
+    <div id="userBadge" class="user-badge" aria-live="polite"></div>
+    <div class="hamb" role="button" aria-label="Open menu" onclick="openDrawer()">
+      <div class="lines"><div></div><div></div><div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- DRAWER -->
+<div id="drawerEl" class="drawer" aria-hidden="true">
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 18px">
+    <div style="color:#bfeaff;font-weight:700">Menu</div>
+    <div style="cursor:pointer;color:var(--neon-pink)" onclick="closeDrawer()">✖</div>
+  </div>
+  <div class="item" onclick="openHistory()">📁 History</div>
+  <div class="item" onclick="openLogin()">🔐 Login</div>
+  <div class="item" onclick="openSignup()">📝 Signup</div>
+  <div id="logoutItem" class="item" style="display:none" onclick="logout()">🚪 Logout</div>
+</div>
+
+<!-- MAIN -->
+<div class="container">
+  <div class="grid">
+    <!-- LEFT -->
+    <div class="left">
+      <div class="card center-title">
+        <h2 style="margin:4px 0">Welcome to Sketchify</h2>
+        <div class="about">Make pen, pencil & warm-color sketches instantly — processed on your device. Login to save history.</div>
+        <div style="margin-top:8px" class="small">Tip: upload a clear photo with subject centered.</div>
+      </div>
+
+      <div class="card" style="margin-top:12px">
+        <h4 style="margin:0;color:var(--neon-cyan)">About</h4>
+        <p class="small">This is a progressive web UI for Sketchify. All processing and saved history stays on your browser. Next steps will add convert + save features (we'll add them as step 2).</p>
+      </div>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="right">
+      <div class="panel">
+        <h3>Pen Sketch</h3>
+        <div class="demo" id="penDemo">
+          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='360'%3E%3Crect width='100%25' height='100%25' fill='%23020b14'/%3E%3Ctext x='50%25' y='52%25' fill='%23ff4db2' font-family='Poppins' font-size='22' text-anchor='middle'%3EPen%20Demo%3C/text%3E%3C/svg%3E" alt="pen demo">
+        </div>
+        <div style="margin-top:8px">
+          <input id="penFile" type="file" accept="image/*">
+          <div class="controls">
+            <button class="btn" id="penConvertBtn" onclick="alert('Step 2 will activate convert')">Convert</button>
+            <button class="btn secondary" id="penSaveBtn" onclick="alert('Save will be active in step 2')" style="display:none">Save</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Pencil Sketch</h3>
+        <div class="demo" id="pencilDemo">
+          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='360'%3E%3Crect width='100%25' height='100%25' fill='%23020b14'/%3E%3Ctext x='50%25' y='52%25' fill='%234df7ff' font-family='Poppins' font-size='22' text-anchor='middle'%3EPencil%20Demo%3C/text%3E%3C/svg%3E" alt="pencil demo">
+        </div>
+        <div style="margin-top:8px">
+          <input id="pencilFile" type="file" accept="image/*">
+          <div class="controls">
+            <button class="btn" id="pencilConvertBtn" onclick="alert('Step 2 will activate convert')">Convert</button>
+            <button class="btn secondary" id="pencilSaveBtn" onclick="alert('Save will be active in step 2')" style="display:none">Save</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Mom Colour</h3>
+        <div class="demo" id="momDemo">
+          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='360'%3E%3Crect width='100%25' height='100%25' fill='%23020b14'/%3E%3Ctext x='50%25' y='52%25' fill='%23ffd24d' font-family='Poppins' font-size='22' text-anchor='middle'%3EMom%20Colour%3C/text%3E%3C/svg%3E" alt="mom demo">
+        </div>
+        <div style="margin-top:8px">
+          <input id="momFile" type="file" accept="image/*">
+          <div class="controls">
+            <button class="btn" id="momConvertBtn" onclick="alert('Step 2 will activate convert')">Convert</button>
+            <button class="btn secondary" id="momSaveBtn" onclick="alert('Save will be active in step 2')" style="display:none">Save</button>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- right -->
+  </div><!-- grid -->
+
+  <footer>Made with ♥ by Riya • Sketchify</footer>
+</div><!-- container -->
+
+<!-- MODALS -->
+<div id="modalBack" class="modal-back" style="display:none" onclick="closeModal(event)">
+  <div class="modal" role="dialog" aria-modal="true" onclick="event.stopPropagation()">
+    <h3 id="modalTitle">Modal</h3>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<!-- LOGIN & SIGNUP simple modals -->
+<div id="loginModal" style="display:none">
+  <!-- Reuse modalBack to show -->
+</div>
+
+<script>
+/* --- Splash hide after 2.6s --- */
+setTimeout(()=> {
+  const s = document.getElementById('splash');
+  s.style.transition = 'opacity 350ms ease';
+  s.style.opacity = '0';
+  setTimeout(()=> s.style.display='none', 360);
+}, 2600);
+
+/* --- Drawer controls --- */
+function openDrawer(){ const d = document.getElementById('drawerEl'); d.style.width='280px'; d.setAttribute('aria-hidden','false'); }
+function closeDrawer(){ const d = document.getElementById('drawerEl'); d.style.width='0'; d.setAttribute('aria-hidden','true'); }
+
+/* --- Modal handling (generic) --- */
+function showModal(title, htmlContent){
+  document.getElementById('modalTitle').textContent = title;
+  document.getElementById('modalBody').innerHTML = htmlContent;
+  document.getElementById('modalBack').style.display = 'flex';
+}
+function closeModal(e){
+  if(e && e.target !== document.getElementById('modalBack')) return;
+  document.getElementById('modalBack').style.display = 'none';
+}
+
+/* --- Simple Login / Signup (localStorage) --- */
+function openLogin(){
+  const html = `
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <label class="small">Username</label>
+      <input id="loginUser" type="text" placeholder="username">
+      <label class="small">Password</label>
+      <input id="loginPass" type="password" placeholder="password">
+      <div style="display:flex;gap:8px;margin-top:8px">
+        <button class="btn" onclick="doLogin()">Login</button>
+        <button class="btn secondary" onclick="closeModal()">Cancel</button>
+      </div>
+      <div class="small">Don't have account? <a href="#" onclick="closeModal(); openSignup(); return false;">Signup</a></div>
+    </div>`;
+  showModal('Login', html);
+}
+
+function openSignup(){
+  const html = `
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <label class="small">Choose username</label>
+      <input id="newUser" type="text" placeholder="create username">
+      <label class="small">Choose password</label>
+      <input id="newPass" type="password" placeholder="create password">
+      <div style="display:flex;gap:8px;margin-top:8px">
+        <button class="btn" onclick="doSignup()">Create</button>
+        <button class="btn secondary" onclick="closeModal()">Cancel</button>
+      </div>
+    </div>`;
+  showModal('Signup', html);
+}
+
+/* Signup store */
+function doSignup(){
+  const u = document.getElementById('newUser').value.trim();
+  const p = document.getElementById('newPass').value;
+  if(!u || !p){ alert('Enter username & password'); return; }
+  const users = JSON.parse(localStorage.getItem('sketchify_users')||'{}');
+  if(users[u]){ alert('Username exists — choose another'); return; }
+  users[u] = { password: p, created: Date.now() };
+  localStorage.setItem('sketchify_users', JSON.stringify(users));
+  localStorage.setItem('sketchify_current', u);
+  updateUserBadge();
+  closeModal();
+  alert('Account created & logged in as '+u);
+}
+
+/* Login */
+function doLogin(){
+  const u = document.getElementById('loginUser').value.trim();
+  const p = document.getElementById('loginPass').value;
+  const users = JSON.parse(localStorage.getItem('sketchify_users')||'{}');
+  if(!users[u] || users[u].password !== p){ alert('Invalid username or password'); return; }
+  localStorage.setItem('sketchify_current', u);
+  updateUserBadge();
+  closeModal();
+  alert('Welcome back, '+u);
+}
+
+/* Logout */
+function logout(){
+  localStorage.removeItem('sketchify_current');
+  updateUserBadge();
+  closeDrawer();
+  alert('Logged out');
+}
+
+/* Update badge */
+function updateUserBadge(){
+  const u = localStorage.getItem('sketchify_current');
+  const badge = document.getElementById('userBadge');
+  const logoutItem = document.getElementById('logoutItem');
+  if(u){ badge.textContent = 'Hi, '+u; logoutItem.style.display = 'block'; }
+  else { badge.textContent = ''; logoutItem.style.display = 'none'; }
+}
+updateUserBadge();
+
+/* History (placeholder) */
+function openHistory(){
+  // list saved created images (if any)
+  const arr = JSON.parse(localStorage.getItem('sketchify_history')||'[]');
+  if(arr.length === 0){
+    showModal('History', '<div style="padding:12px;color:#bfeaff">No saved sketches yet.</div>');
+    return;
+  }
+  let html = '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px">';
+  arr.forEach((item, idx)=>{
+    html += `<div style="background:#071224;padding:8px;border-radius:8px"><img src="${item.dataUrl}" style="width:100%;border-radius:6px"><div class="small" style="color:#bfeaff;margin-top:8px">${new Date(item.ts).toLocaleString()}</div><button class="btn" style="margin-top:8px" onclick="downloadHistory(${idx})">Download</button></div>`;
+  });
+  html += '</div>';
+  html += '<div style="margin-top:12px;text-align:right"><button class="btn secondary" onclick="closeModal()">Close</button></div>';
+  showModal('History', html);
+}
+
+function downloadHistory(index){
+  const arr = JSON.parse(localStorage.getItem('sketchify_history')||'[]');
+  if(!arr[index]) return;
+  const a = document.createElement('a');
+  a.href = arr[index].dataUrl;
+  a.download = 'sketchify-'+(new Date(arr[index].ts).getTime())+'.png';
+  a.click();
+}
+
+/* Utility to add into history (later used by step 2 convert/save) */
+function addToHistory(dataUrl, kind){
+  const arr = JSON.parse(localStorage.getItem('sketchify_history')||'[]');
+  arr.unshift({dataUrl, kind, ts: Date.now(), user: localStorage.getItem('sketchify_current')||null});
+  if(arr.length > 80) arr.length = 80;
+  localStorage.setItem('sketchify_history', JSON.stringify(arr));
+}
+
+/* close modal on Esc */
+window.addEventListener('keydown', (e)=>{ if(e.key === 'Escape'){ document.getElementById('modalBack').style.display = 'none'; closeDrawer(); } });
+
+</script>
+</body>
+</html>
